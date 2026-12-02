@@ -385,8 +385,8 @@ graph TD
 
     subgraph Clients["Clients / Adapters"]
         revit["Revit Plugin"]
-        solidworks["Solidworks Plugin"]
         sketchup["Sketchup Plugin"]
+        solidworks["Solidworks Plugin"]
     end
 
     subgraph Services["Services"]
@@ -395,8 +395,8 @@ graph TD
 
     User -->|Prompts| Clients
     revit -->|HTTP POST| app
-    solidworks -->|HTTP POST| app
     sketchup -->|HTTP POST| app
+    solidworks -->|HTTP POST| app
 ```
 
 
@@ -422,53 +422,53 @@ mindmap
 
 
 ### Identified Languages and Frameworks
-- **Languages**: Python, C#, Ruby
+- **Languages**: C#, Ruby, Python
 - **Frameworks**: FastAPI, Pydantic
 
 ## Generated Repository Structure
 ```text
-requirements.txt
 repo_knowledge_graph.json
-README.md
 .gitignore
-scripts/
-  smoke_test.py
-scripts/automation/
-  ai_agent.py
-  generate_readme.py
-  analyze_repo.py
-  generate_diagrams.py
-examples/
-  cube-request.json
-  cylinder-request.json
+README.md
+requirements.txt
 clients/
   README.md
 clients/revit/
 clients/revit/TextToModeling.Revit/
-  TextToModeling.addin
-  PromptWindow.xaml
-  Models.cs
-  RevitMeshBuilder.cs
-  PromptWindow.xaml.cs
-  FastApiClient.cs
   TextToModeling.Revit.csproj
+  PromptWindow.xaml.cs
+  RevitMeshBuilder.cs
   GenerateMeshCommand.cs
-clients/solidworks/
-clients/solidworks/TextToModeling.SolidWorks/
-  SolidWorksAddIn.cs
-  TaskpaneControl.cs
-  Models.cs
+  PromptWindow.xaml
+  TextToModeling.addin
   FastApiClient.cs
-  TextToModeling.SolidWorks.csproj
+  Models.cs
 clients/sketchup/
   text_to_modeling.rb
 clients/sketchup/text_to_modeling/
   main.rb
+clients/solidworks/
+clients/solidworks/TextToModeling.SolidWorks/
+  TaskpaneControl.cs
+  TextToModeling.SolidWorks.csproj
+  SolidWorksAddIn.cs
+  FastApiClient.cs
+  Models.cs
+examples/
+  cylinder-request.json
+  cube-request.json
 app/
+  generators.py
   __init__.py
   schemas.py
-  generators.py
   main.py
+scripts/
+  smoke_test.py
+scripts/automation/
+  analyze_repo.py
+  generate_diagrams.py
+  ai_agent.py
+  generate_readme.py
 ```
 
 <!-- AUTO-GENERATED-END -->
