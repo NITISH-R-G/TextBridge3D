@@ -4,9 +4,9 @@
     "Pydantic"
   ],
   "languages": [
+    "Python",
     "C#",
-    "Ruby",
-    "Python"
+    "Ruby"
   ],
   "dependencies": {
     "python": [
@@ -28,29 +28,50 @@
   ],
   "clients": [
     "revit",
-    "sketchup",
-    "solidworks"
+    "solidworks",
+    "sketchup"
   ],
   "directories": {
     "/": [
+      "requirements.txt",
       "repo_knowledge_graph.json",
-      ".gitignore",
       "README.md",
-      "requirements.txt"
+      ".gitignore"
+    ],
+    "scripts": [
+      "smoke_test.py"
+    ],
+    "scripts/automation": [
+      "ai_agent.py",
+      "generate_readme.py",
+      "analyze_repo.py",
+      "generate_diagrams.py"
+    ],
+    "examples": [
+      "cube-request.json",
+      "cylinder-request.json"
     ],
     "clients": [
       "README.md"
     ],
     "clients/revit": [],
     "clients/revit/TextToModeling.Revit": [
-      "TextToModeling.Revit.csproj",
-      "PromptWindow.xaml.cs",
-      "RevitMeshBuilder.cs",
-      "GenerateMeshCommand.cs",
-      "PromptWindow.xaml",
       "TextToModeling.addin",
+      "PromptWindow.xaml",
+      "Models.cs",
+      "RevitMeshBuilder.cs",
+      "PromptWindow.xaml.cs",
       "FastApiClient.cs",
-      "Models.cs"
+      "TextToModeling.Revit.csproj",
+      "GenerateMeshCommand.cs"
+    ],
+    "clients/solidworks": [],
+    "clients/solidworks/TextToModeling.SolidWorks": [
+      "SolidWorksAddIn.cs",
+      "TaskpaneControl.cs",
+      "Models.cs",
+      "FastApiClient.cs",
+      "TextToModeling.SolidWorks.csproj"
     ],
     "clients/sketchup": [
       "text_to_modeling.rb"
@@ -58,32 +79,11 @@
     "clients/sketchup/text_to_modeling": [
       "main.rb"
     ],
-    "clients/solidworks": [],
-    "clients/solidworks/TextToModeling.SolidWorks": [
-      "TaskpaneControl.cs",
-      "TextToModeling.SolidWorks.csproj",
-      "SolidWorksAddIn.cs",
-      "FastApiClient.cs",
-      "Models.cs"
-    ],
-    "examples": [
-      "cylinder-request.json",
-      "cube-request.json"
-    ],
     "app": [
-      "generators.py",
       "__init__.py",
       "schemas.py",
+      "generators.py",
       "main.py"
-    ],
-    "scripts": [
-      "smoke_test.py"
-    ],
-    "scripts/automation": [
-      "analyze_repo.py",
-      "generate_diagrams.py",
-      "ai_agent.py",
-      "generate_readme.py"
     ]
   }
 }
