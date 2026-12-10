@@ -385,8 +385,8 @@ graph TD
 
     subgraph Clients["Clients / Adapters"]
         revit["Revit Plugin"]
-        solidworks["Solidworks Plugin"]
         sketchup["Sketchup Plugin"]
+        solidworks["Solidworks Plugin"]
     end
 
     subgraph Services["Services"]
@@ -395,8 +395,8 @@ graph TD
 
     User -->|Prompts| Clients
     revit -->|HTTP POST| app
-    solidworks -->|HTTP POST| app
     sketchup -->|HTTP POST| app
+    solidworks -->|HTTP POST| app
 ```
 
 
@@ -422,15 +422,43 @@ mindmap
 
 
 ### Identified Languages and Frameworks
-- **Languages**: Python, C#, Ruby
+- **Languages**: C#, Ruby, Python
 - **Frameworks**: FastAPI, Pydantic
 
 ## Generated Repository Structure
 ```text
+.gitignore
+README.md
 requirements.txt
 repo_knowledge_graph.json
-README.md
-.gitignore
+clients/
+  README.md
+clients/revit/
+clients/revit/TextToModeling.Revit/
+  TextToModeling.Revit.csproj
+  GenerateMeshCommand.cs
+  FastApiClient.cs
+  RevitMeshBuilder.cs
+  PromptWindow.xaml.cs
+  TextToModeling.addin
+  PromptWindow.xaml
+  Models.cs
+clients/sketchup/
+  text_to_modeling.rb
+clients/sketchup/text_to_modeling/
+  main.rb
+clients/solidworks/
+clients/solidworks/TextToModeling.SolidWorks/
+  FastApiClient.cs
+  SolidWorksAddIn.cs
+  TextToModeling.SolidWorks.csproj
+  TaskpaneControl.cs
+  Models.cs
+app/
+  __init__.py
+  generators.py
+  schemas.py
+  main.py
 scripts/
   smoke_test.py
 scripts/automation/
@@ -439,36 +467,8 @@ scripts/automation/
   analyze_repo.py
   generate_diagrams.py
 examples/
-  cube-request.json
   cylinder-request.json
-clients/
-  README.md
-clients/revit/
-clients/revit/TextToModeling.Revit/
-  TextToModeling.addin
-  PromptWindow.xaml
-  Models.cs
-  RevitMeshBuilder.cs
-  PromptWindow.xaml.cs
-  FastApiClient.cs
-  TextToModeling.Revit.csproj
-  GenerateMeshCommand.cs
-clients/solidworks/
-clients/solidworks/TextToModeling.SolidWorks/
-  SolidWorksAddIn.cs
-  TaskpaneControl.cs
-  Models.cs
-  FastApiClient.cs
-  TextToModeling.SolidWorks.csproj
-clients/sketchup/
-  text_to_modeling.rb
-clients/sketchup/text_to_modeling/
-  main.rb
-app/
-  __init__.py
-  schemas.py
-  generators.py
-  main.py
+  cube-request.json
 ```
 
 <!-- AUTO-GENERATED-END -->
