@@ -422,53 +422,53 @@ mindmap
 
 
 ### Identified Languages and Frameworks
-- **Languages**: C#, Ruby, Python
+- **Languages**: Python, C#, Ruby
 - **Frameworks**: FastAPI, Pydantic
 
 ## Generated Repository Structure
 ```text
-repo_knowledge_graph.json
-.gitignore
-README.md
 requirements.txt
+repo_knowledge_graph.json
+README.md
+.gitignore
+scripts/
+  smoke_test.py
+scripts/automation/
+  ai_agent.py
+  generate_readme.py
+  analyze_repo.py
+  generate_diagrams.py
 examples/
-  cylinder-request.json
   cube-request.json
+  cylinder-request.json
 clients/
   README.md
 clients/revit/
 clients/revit/TextToModeling.Revit/
-  RevitMeshBuilder.cs
-  FastApiClient.cs
-  Models.cs
-  PromptWindow.xaml.cs
   TextToModeling.addin
-  GenerateMeshCommand.cs
   PromptWindow.xaml
+  Models.cs
+  RevitMeshBuilder.cs
+  PromptWindow.xaml.cs
+  FastApiClient.cs
   TextToModeling.Revit.csproj
+  GenerateMeshCommand.cs
 clients/solidworks/
 clients/solidworks/TextToModeling.SolidWorks/
-  TextToModeling.SolidWorks.csproj
-  FastApiClient.cs
-  Models.cs
   SolidWorksAddIn.cs
   TaskpaneControl.cs
+  Models.cs
+  FastApiClient.cs
+  TextToModeling.SolidWorks.csproj
 clients/sketchup/
   text_to_modeling.rb
 clients/sketchup/text_to_modeling/
   main.rb
-scripts/
-  smoke_test.py
-scripts/automation/
-  generate_diagrams.py
-  analyze_repo.py
-  ai_agent.py
-  generate_readme.py
 app/
-  main.py
-  generators.py
-  schemas.py
   __init__.py
+  schemas.py
+  generators.py
+  main.py
 ```
 
 <!-- AUTO-GENERATED-END -->
