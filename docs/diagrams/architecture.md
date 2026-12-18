@@ -4,8 +4,8 @@ graph TD
 
     subgraph Clients["Clients / Adapters"]
         revit["Revit Plugin"]
-        solidworks["Solidworks Plugin"]
         sketchup["Sketchup Plugin"]
+        solidworks["Solidworks Plugin"]
     end
 
     subgraph Services["Services"]
@@ -14,6 +14,6 @@ graph TD
 
     User -->|Prompts| Clients
     revit -->|HTTP POST| app
-    solidworks -->|HTTP POST| app
     sketchup -->|HTTP POST| app
+    solidworks -->|HTTP POST| app
 ```
