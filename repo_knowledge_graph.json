@@ -4,9 +4,9 @@
     "Pydantic"
   ],
   "languages": [
-    "C#",
+    "Python",
     "Ruby",
-    "Python"
+    "C#"
   ],
   "dependencies": {
     "python": [
@@ -15,11 +15,11 @@
       "pydantic"
     ],
     "csharp": [
-      "RevitAPI",
-      "RevitAPIUI",
-      "System.Net.Http",
       "SolidWorks.Interop.sldworks",
-      "SolidWorks.Interop.swconst"
+      "SolidWorks.Interop.swconst",
+      "System.Net.Http",
+      "RevitAPI",
+      "RevitAPIUI"
     ],
     "ruby": []
   },
@@ -27,30 +27,25 @@
     "app"
   ],
   "clients": [
-    "revit",
     "sketchup",
-    "solidworks"
+    "solidworks",
+    "revit"
   ],
   "directories": {
     "/": [
-      ".gitignore",
       "README.md",
-      "requirements.txt",
-      "repo_knowledge_graph.json"
+      "repo_knowledge_graph.json",
+      ".gitignore",
+      "requirements.txt"
+    ],
+    "app": [
+      "__init__.py",
+      "main.py",
+      "generators.py",
+      "schemas.py"
     ],
     "clients": [
       "README.md"
-    ],
-    "clients/revit": [],
-    "clients/revit/TextToModeling.Revit": [
-      "TextToModeling.Revit.csproj",
-      "GenerateMeshCommand.cs",
-      "FastApiClient.cs",
-      "RevitMeshBuilder.cs",
-      "PromptWindow.xaml.cs",
-      "TextToModeling.addin",
-      "PromptWindow.xaml",
-      "Models.cs"
     ],
     "clients/sketchup": [
       "text_to_modeling.rb"
@@ -60,17 +55,22 @@
     ],
     "clients/solidworks": [],
     "clients/solidworks/TextToModeling.SolidWorks": [
+      "Models.cs",
       "FastApiClient.cs",
       "SolidWorksAddIn.cs",
       "TextToModeling.SolidWorks.csproj",
-      "TaskpaneControl.cs",
-      "Models.cs"
+      "TaskpaneControl.cs"
     ],
-    "app": [
-      "__init__.py",
-      "generators.py",
-      "schemas.py",
-      "main.py"
+    "clients/revit": [],
+    "clients/revit/TextToModeling.Revit": [
+      "Models.cs",
+      "GenerateMeshCommand.cs",
+      "FastApiClient.cs",
+      "PromptWindow.xaml.cs",
+      "TextToModeling.addin",
+      "TextToModeling.Revit.csproj",
+      "PromptWindow.xaml",
+      "RevitMeshBuilder.cs"
     ],
     "scripts": [
       "smoke_test.py"
@@ -78,8 +78,8 @@
     "scripts/automation": [
       "ai_agent.py",
       "generate_readme.py",
-      "analyze_repo.py",
-      "generate_diagrams.py"
+      "generate_diagrams.py",
+      "analyze_repo.py"
     ],
     "examples": [
       "cylinder-request.json",

@@ -384,9 +384,9 @@ graph TD
     User([User])
 
     subgraph Clients["Clients / Adapters"]
-        revit["Revit Plugin"]
         sketchup["Sketchup Plugin"]
         solidworks["Solidworks Plugin"]
+        revit["Revit Plugin"]
     end
 
     subgraph Services["Services"]
@@ -394,9 +394,9 @@ graph TD
     end
 
     User -->|Prompts| Clients
-    revit -->|HTTP POST| app
     sketchup -->|HTTP POST| app
     solidworks -->|HTTP POST| app
+    revit -->|HTTP POST| app
 ```
 
 
@@ -411,61 +411,61 @@ mindmap
         pydantic
     Clients
       C#
-        RevitAPI
-        RevitAPIUI
-        System.Net.Http
         SolidWorks.Interop.sldworks
         SolidWorks.Interop.swconst
+        System.Net.Http
+        RevitAPI
+        RevitAPIUI
       Ruby
         SketchUp API
 ```
 
 
 ### Identified Languages and Frameworks
-- **Languages**: C#, Ruby, Python
+- **Languages**: Python, Ruby, C#
 - **Frameworks**: FastAPI, Pydantic
 
 ## Generated Repository Structure
 ```text
-.gitignore
 README.md
-requirements.txt
 repo_knowledge_graph.json
+.gitignore
+requirements.txt
+app/
+  __init__.py
+  main.py
+  generators.py
+  schemas.py
 clients/
   README.md
-clients/revit/
-clients/revit/TextToModeling.Revit/
-  TextToModeling.Revit.csproj
-  GenerateMeshCommand.cs
-  FastApiClient.cs
-  RevitMeshBuilder.cs
-  PromptWindow.xaml.cs
-  TextToModeling.addin
-  PromptWindow.xaml
-  Models.cs
 clients/sketchup/
   text_to_modeling.rb
 clients/sketchup/text_to_modeling/
   main.rb
 clients/solidworks/
 clients/solidworks/TextToModeling.SolidWorks/
+  Models.cs
   FastApiClient.cs
   SolidWorksAddIn.cs
   TextToModeling.SolidWorks.csproj
   TaskpaneControl.cs
+clients/revit/
+clients/revit/TextToModeling.Revit/
   Models.cs
-app/
-  __init__.py
-  generators.py
-  schemas.py
-  main.py
+  GenerateMeshCommand.cs
+  FastApiClient.cs
+  PromptWindow.xaml.cs
+  TextToModeling.addin
+  TextToModeling.Revit.csproj
+  PromptWindow.xaml
+  RevitMeshBuilder.cs
 scripts/
   smoke_test.py
 scripts/automation/
   ai_agent.py
   generate_readme.py
-  analyze_repo.py
   generate_diagrams.py
+  analyze_repo.py
 examples/
   cylinder-request.json
   cube-request.json
